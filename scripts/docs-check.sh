@@ -32,10 +32,20 @@ done < <(find AGENTS.md docs .agents/rules .agents/agents -name '*.md' 2>/dev/nu
 adrs=0
 for adr in docs/adrs/*.md; do
   [ -e "$adr" ] || continue
-  case "$(basename "$adr" | tr '[:upper:]' '[:lower:]')" in *template*) continue ;; esac
+  case "$(basename "$adr" | tr '[:upper:]' '[:lower:]')" in *template*|readme.md) continue ;; esac
   adrs=$((adrs + 1))
   grep -Eq '^#{1,6}[[:space:]]+Compliance Criteria[[:space:]]*$' "$adr" ||
     violation "$adr: missing a \"Compliance Criteria\" section (add a heading with exactly that name)"
+
+  for label in Decision Why Rejected Impact; do
+    grep -Eq "^> \*\*${label}:\*\*" "$adr" ||
+      violation "$adr: missing the \"> **$label:**\" blockquote line"
+  done
+
+  words=$(wc -w < "$adr")
+  if [ "$words" -gt 300 ] && ! grep -Eq '^size: long:' "$adr"; then
+    violation "$adr: body is $words words (limit 300); add a line \"size: long: <reason>\" to override"
+  fi
 done
 
 # 3. Every integration event type appears in docs/events.md ----------------
@@ -71,7 +81,7 @@ done
 # 5. ADR-002 Compliance Criteria: gRPC hygiene -------------------------------
 while IFS= read -r proto; do
   violation "$proto: .proto files live only in src/Contracts (ADR-002)"
-done < <(find . -name '*.proto' -not -path './src/Contracts/*' -not -path '*/obj/*' -not -path '*/bin/*' -not -path './.git/*' | sort)
+done < <(find . -name '*.proto' -not -path './src/Contracts/*' -not -path '*/obj/*' -not -path '*/bin/*' -not -path './.git/*' -not -path '*/node_modules/*' | sort)
 
 while IFS= read -r generated; do
   violation "$generated: generated gRPC/Protobuf code must not be committed or edited (ADR-002)"

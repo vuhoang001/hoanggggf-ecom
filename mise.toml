@@ -16,6 +16,8 @@ run = "dotnet run --project src/Aspire/AppHost/AppHost.csproj"
 [tools]
 dotnet = "10.0.400"
 buf = "1.66.1"
+node = "22.23.5"
+bun = "1.4.5"
 
 [env]
 DOTNET_ROOT = { value = "{{ tools.dotnet.path }}", tools = true }
@@ -25,3 +27,16 @@ run = "bash scripts/docs-check.sh"
 
 [tasks.proto-check]
 run = "bash scripts/proto-check.sh"
+
+[tasks.adr-index]
+run = "bash scripts/generate-adr-index.sh"
+
+[tasks.catalog-dev]
+# eventcatalog's bin has a `#!/usr/bin/env node` shebang; Astro needs >=22.23.4,
+# so put mise's pinned node ahead of PATH before falling through to bun's script.
+run = 'export PATH="$(dirname "$(mise which node)"):$PATH"; bun run dev'
+dir = "catalog"
+
+[tasks.catalog-build]
+run = 'export PATH="$(dirname "$(mise which node)"):$PATH"; bun run build'
+dir = "catalog"

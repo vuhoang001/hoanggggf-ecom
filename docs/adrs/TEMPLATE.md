@@ -1,32 +1,30 @@
 # ADR-NNN — <Decision title>
 
-- **Status** — Proposed | Accepted | Superseded by ADR-NNN
-- **Date** — YYYY-MM-DD
+> **Decision:** <One sentence: what we do.>
+> **Why:** <One sentence: the driving reason.>
+> **Rejected:** <One sentence: the main alternative(s) not chosen.>
+> **Impact:** <One sentence: what changes because of this.>
+
+**Status** — Proposed | Accepted | Superseded by ADR-NNN · **Date** — YYYY-MM-DD
 
 ## Context
 
-What forces this decision? State the problem, the constraints and the facts. Link the code or ADRs involved. No solution here.
+<Max 3 sentences: the problem, the constraint, the fact that forces this decision. No solution here.>
 
-## Decision Drivers
+## Options
 
-- <Driver, for example a quality attribute, a constraint or a goal from ADR-001>
+| Option | Why rejected |
+| --- | --- |
+| <Option A> | Chosen. |
+| <Option B> | <Why not.> |
 
-## Options Considered
-
-| Option | Pros | Cons |
-| --- | --- | --- |
-| <Option A> | <Pros> | <Cons> |
-| <Option B> | <Pros> | <Cons> |
+(Max 4 rows. The chosen option's row says "Chosen.")
 
 ## Decision & Consequences
 
-**Decision.** <One or two sentences: what we do, and which option.>
-
-**Consequences.**
-
-- <What gets easier>
-- <What gets harder or is now forbidden>
-- <Follow-up work, if any>
+- <What we do, expanding the Decision line if needed.>
+- <What gets easier.>
+- <What gets harder or is now forbidden.>
 
 ## Compliance Criteria
 

@@ -118,6 +118,7 @@ Mục tiêu: slice mẫu hoàn hảo, mọi service sau chép nó.
 - [ ] 🤖 Worker nhận `OrderPlaced`, `IEmailSender`, MailPit trong AppHost
 - [ ] 🤖 Idempotent theo order id, retry, DLQ
 - [ ] 🤖 Test gửi trùng chỉ một email
+- [ ] 🤖 **Nhắc:** lúc này mới có `IEmailSender` lần đầu — nối luôn consumer cho sự kiện quên mật khẩu (OTP) từ `Users`, bị pending từ lúc thiết kế Users vì Notification chưa có code gì. Xem `docs/superpowers/specs/2026-12-11-users-auth-service-design.md`.
 
 ✅ Chạy local thấy email trong MailPit.
 

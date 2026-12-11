@@ -1,6 +1,6 @@
 # ADR-001 — Phạm vi và stack của hoanggggf-ecom
 
-- **Trạng thái** — Accepted cho các quyết định đã chốt. Các mặc định tạm thời được ghi ở cuối. Superseded in part by ADR-002 (giao thức đồng bộ giữa các dịch vụ và ngoại lệ gRPC); phần còn lại của ADR này vẫn hiệu lực.
+- **Trạng thái** — Accepted cho các quyết định đã chốt. Các mặc định tạm thời được ghi ở cuối. Superseded in part by ADR-002 (giao thức đồng bộ giữa các dịch vụ và ngoại lệ gRPC) và by ADR-003 (xác thực/JWT, quyền quản trị Catalog); phần còn lại của ADR này vẫn hiệu lực.
 - **Ngày** — 2026-12-11
 
 ## Mục tiêu và phạm vi MVP
