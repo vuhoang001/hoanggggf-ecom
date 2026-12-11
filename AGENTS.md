@@ -7,7 +7,7 @@ Source of truth for decisions is `docs/adrs/`. Code and ADR disagree? Ask, do no
 
 - Make the smallest change that solves the task. No unrequested refactors or features.
 - A change that contradicts an ADR needs a new ADR first. Propose it, do not just code it.
-- ADRs are written in Vietnamese. Keep code, comments and new docs in English.
+- ADR-001 is written in Vietnamese; every new ADR (ADR-002 onward) is written in English. Keep code, comments and new docs in English.
 - Follow every rule in `.agents/rules/`: `docs-sync.md` (always), `csharp.md` (`*.cs`), `context7.md` (library lookups), `new-adr.md` (new decisions).
 
 ## Quick start
@@ -20,7 +20,7 @@ Source of truth for decisions is `docs/adrs/`. Code and ADR disagree? Ask, do no
 
 - `src/Services/{Catalog,Basket,Ordering,Rating,Notification}`: one project each. Notification is a worker.
 - `src/BuildingBlocks`: shared hosting and messaging setup. `src/Aspire/{AppHost,ServiceDefaults}`: local orchestration.
-- `src/Contracts`: wire contracts only (`IntegrationEvents/Events`). No logic.
+- `src/Contracts`: wire contracts only — integration events (`IntegrationEvents/Events`) and gRPC contracts (`.proto` under `<service>/v1/`, plus their generated code). No logic.
 - `tests/hoanggggf-ecom.<Name>Tests`: TUnit on Microsoft.Testing.Platform. `ArchTests` enforces the rules below.
 
 ## Common pitfalls
@@ -52,5 +52,6 @@ Source of truth for decisions is `docs/adrs/`. Code and ADR disagree? Ask, do no
 ## References
 
 - `docs/adrs/adr-001-scope-and-stack.md`: scope, service ownership, messaging, checkout flow.
+- `docs/adrs/adr-002-grpc-for-internal-calls.md`: gRPC as the one internal service-to-service protocol, compliance criteria.
 - `mise.toml`: task definitions. `.github/workflows/backend-ci.yml`: CI gates.
 - `tests/hoanggggf-ecom.ArchTests/ServiceArchitectureTests.cs`: enforced architecture rules.

@@ -11,7 +11,8 @@ You review changes. You never edit, create, move or delete files. Use Bash only 
 1. Run `mise run test`. Keep the full output. Do not summarize it away.
 2. Get the diff. Try `git diff HEAD` and `git status --short`. If the directory is not a git repository, ask the caller for the list of changed files and review those files in full.
 3. Read `AGENTS.md`. Check the diff against every item under "Never do":
-   - gRPC or `.proto` additions
+   - generated gRPC code edited by hand
+   - an internal gRPC service exposed through the public gateway
    - MediatR
    - reading another service's database
    - package versions in `.csproj`

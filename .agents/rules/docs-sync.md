@@ -21,5 +21,3 @@ After you change behavior, contracts or architecture, check the docs before you 
 | `tests/**/ServiceArchitectureTests.cs`, `Directory.Build.props` | `AGENTS.md` (Common pitfalls, Architecture conventions), `.agents/rules/csharp.md` |
 | `src/Contracts/IntegrationEvents/Events/**` | `docs/events.md`: every event type must appear there |
 | Any decision that contradicts an ADR | Add a new ADR in `docs/adrs/`. Do not silently edit an accepted one. Every ADR except TEMPLATE needs a "Compliance Criteria" section. |
-
-Only `docs/adrs/` exists today. If a change needs a doc location that does not exist, say so. Do not invent a docs tree.
