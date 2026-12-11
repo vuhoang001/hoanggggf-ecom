@@ -1,0 +1,9 @@
+version: v2
+modules:
+  - path: src/Contracts
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

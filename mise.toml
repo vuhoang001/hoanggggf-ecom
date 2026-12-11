@@ -1,0 +1,27 @@
+[tasks.restore]
+run = "dotnet restore hoanggggf-ecom.slnx"
+
+[tasks.build]
+run = "dotnet build hoanggggf-ecom.slnx"
+
+[tasks.test]
+run = "dotnet test --solution hoanggggf-ecom.slnx"
+
+[tasks.format]
+run = "dotnet format hoanggggf-ecom.slnx"
+
+[tasks.run]
+run = "dotnet run --project src/Aspire/AppHost/AppHost.csproj"
+
+[tools]
+dotnet = "10.0.400"
+buf = "1.66.1"
+
+[env]
+DOTNET_ROOT = { value = "{{ tools.dotnet.path }}", tools = true }
+
+[tasks.docs-check]
+run = "bash scripts/docs-check.sh"
+
+[tasks.proto-check]
+run = "bash scripts/proto-check.sh"

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package catalog.v1;
+
+option csharp_namespace = "Contracts.Catalog.V1";
+
+// Latest price of one book. Basket calls it when an item is added to a cart.
+service BookPriceService {
+  // Errors: INVALID_ARGUMENT for a bad book_id, NOT_FOUND for an unknown book,
+  // UNAUTHENTICATED without a valid x-service-key.
+  rpc GetBookPrice(GetBookPriceRequest) returns (GetBookPriceResponse);
+}
+
+message GetBookPriceRequest {
+  // Book ID, a UUID in "D" format.
+  string book_id = 1;
+}
+
+message GetBookPriceResponse {
+  // Integer minor units preserve Catalog's two-decimal price exactly.
+  int64 price_minor_units = 1;
+  int64 revision = 2;
+}

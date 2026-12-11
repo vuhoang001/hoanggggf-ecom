@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Basket.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Testcontainers.Redis" />
+    <PackageReference Include="TUnit" />
+    <ProjectReference Include="../../src/Services/Basket/Basket.csproj" />
+  </ItemGroup>
+</Project>

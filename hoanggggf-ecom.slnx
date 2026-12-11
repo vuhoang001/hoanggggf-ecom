@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/Aspire/">
+    <Project Path="src/Aspire/AppHost/AppHost.csproj" />
+    <Project Path="src/Aspire/ServiceDefaults/ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/Contracts/">
+    <Project Path="src/Contracts/Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/Basket/Basket.csproj" />
+    <Project Path="src/Services/Catalog/Catalog.csproj" />
+    <Project Path="src/Services/Notification/Notification.csproj" />
+    <Project Path="src/Services/Ordering/Ordering.csproj" />
+    <Project Path="src/Services/Rating/Rating.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/hoanggggf-ecom.ArchTests/hoanggggf-ecom.ArchTests.csproj" />
+    <Project Path="tests/hoanggggf-ecom.BasketTests/hoanggggf-ecom.BasketTests.csproj" />
+    <Project Path="tests/hoanggggf-ecom.CatalogTests/hoanggggf-ecom.CatalogTests.csproj" />
+  </Folder>
+</Solution>

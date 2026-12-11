@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package basket.v1;
+
+option csharp_namespace = "Contracts.Basket.V1";
+
+// Reads a user's basket. Ordering calls it at checkout and stores the revision with the order.
+// Contract only; not implemented yet.
+service BasketService {
+  // Errors: NOT_FOUND when the user has no basket.
+  rpc GetBasket(GetBasketRequest) returns (GetBasketResponse);
+}
+
+message GetBasketRequest {
+  // User ID, a UUID in "D" format.
+  string user_id = 1;
+}
+
+message GetBasketResponse {
+  // Increases on every basket change; Ordering stores it with the order.
+  int64 revision = 1;
+  repeated BasketLine lines = 2;
+}
+
+message BasketLine {
+  string book_id = 1;
+  int32 quantity = 2;
+  // Price when the item was added, in minor units.
+  int64 price_minor_units = 3;
+  // Catalog revision that price came from.
+  int64 catalog_revision = 4;
+}

@@ -1,0 +1,37 @@
+name: Backend CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore hoanggggf-ecom.slnx
+      - run: dotnet build hoanggggf-ecom.slnx --no-restore --configuration Release
+      - run: dotnet test --solution hoanggggf-ecom.slnx --no-build --configuration Release
+      - run: dotnet format hoanggggf-ecom.slnx --no-restore --verify-no-changes
+      - run: bash scripts/docs-check.sh
+
+  proto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: bufbuild/buf-action@v1
+        with:
+          version: 1.66.1
+          setup_only: true
+      - run: git fetch --no-tags origin main && git branch -f proto-base origin/main
+      - run: bash scripts/proto-check.sh
+        env:
+          PROTO_BASE_BRANCH: proto-base

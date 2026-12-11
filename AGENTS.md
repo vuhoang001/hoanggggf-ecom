@@ -1,0 +1,56 @@
+# hoanggggf-ecom
+
+Book shop MVP: .NET 10 services on Aspire, Wolverine + RabbitMQ, PostgreSQL and Redis.
+Source of truth for decisions is `docs/adrs/`. Code and ADR disagree? Ask, do not pick.
+
+## Working style
+
+- Make the smallest change that solves the task. No unrequested refactors or features.
+- A change that contradicts an ADR needs a new ADR first. Propose it, do not just code it.
+- ADRs are written in Vietnamese. Keep code, comments and new docs in English.
+- Follow every rule in `.agents/rules/`: `docs-sync.md` (always), `csharp.md` (`*.cs`), `context7.md` (library lookups), `new-adr.md` (new decisions).
+
+## Quick start
+
+- `mise install` installs the pinned dotnet SDK (10.0.400).
+- `mise run restore | build | test | format | docs-check`
+- `mise run run` starts the Aspire AppHost. Only when the user asks.
+
+## Project shape
+
+- `src/Services/{Catalog,Basket,Ordering,Rating,Notification}`: one project each. Notification is a worker.
+- `src/BuildingBlocks`: shared hosting and messaging setup. `src/Aspire/{AppHost,ServiceDefaults}`: local orchestration.
+- `src/Contracts`: wire contracts only (`IntegrationEvents/Events`). No logic.
+- `tests/hoanggggf-ecom.<Name>Tests`: TUnit on Microsoft.Testing.Platform. `ArchTests` enforces the rules below.
+
+## Common pitfalls
+
+- Plain `dotnet test <sln>` fails on this runner. Use `mise run test` (`dotnet test --solution`).
+- `TreatWarningsAsErrors` is on, and CI runs `dotnet format --verify-no-changes`. Run `mise run format` before finishing.
+- Assembly name must equal the project filename, or ArchTests miss the service.
+- Service projects must not reference each other. Share through Contracts or BuildingBlocks.
+- Basket has no EF Core or PostgreSQL. Redis is its only store.
+- Service-to-service calls are gRPC (ADR-002). `.proto` files live only in `src/Contracts/<service>/v1/`. Browser and Next.js use HTTP/JSON.
+
+## Architecture conventions
+
+- C# conventions (slices, aggregates, Mediator, `IEndpoint`, sealing, `CancellationToken`, `snake_case`): `.agents/rules/csharp.md`.
+- Events: publish via transactional outbox in the same transaction as the data change. Consumers are idempotent.
+- Ordering calls Basket and Catalog through `IBasketClient` / `ICatalogClient` in its `Infrastructure`.
+
+## Never do
+
+- Never edit generated gRPC code by hand.
+- Never expose an internal gRPC service through the public gateway.
+- No MediatR.
+- No reading another service's database. Use its HTTP API or its events.
+- No package versions in `.csproj`. Versions live only in `Directory.Packages.props`.
+- No editing `global.json` unless asked.
+- Do not start the Aspire AppHost unless asked.
+- Never claim done without running `mise run build` and `mise run test` and showing the output.
+
+## References
+
+- `docs/adrs/adr-001-scope-and-stack.md`: scope, service ownership, messaging, checkout flow.
+- `mise.toml`: task definitions. `.github/workflows/backend-ci.yml`: CI gates.
+- `tests/hoanggggf-ecom.ArchTests/ServiceArchitectureTests.cs`: enforced architecture rules.

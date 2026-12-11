@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package catalog.v1;
+
+option csharp_namespace = "Contracts.Catalog.V1";
+
+// Current price and availability of several books. Ordering calls it at checkout
+// to compare against the basket (ADR-001, checkout step 2). Contract only; not implemented yet.
+service BookSnapshotService {
+  rpc GetBookSnapshots(GetBookSnapshotsRequest) returns (GetBookSnapshotsResponse);
+}
+
+message GetBookSnapshotsRequest {
+  // Book IDs, UUIDs in "D" format. Unknown books are omitted from the response.
+  repeated string book_ids = 1;
+}
+
+message GetBookSnapshotsResponse {
+  repeated BookSnapshot books = 1;
+}
+
+message BookSnapshot {
+  string book_id = 1;
+  int64 price_minor_units = 2;
+  int64 revision = 3;
+  bool available = 4;
+}
