@@ -7,8 +7,6 @@
 
 Basket's HTTP endpoints take a bare `userId` route parameter with no authentication — anyone who knows a `Guid` can read or write someone else's basket. ADR-001 named this explicitly as deferred (ownership via JWT, not yet implemented) and gated Basket's endpoints behind `app.Environment.IsDevelopment()` until it landed. Catalog's `CreateBook`/`UpdateBook` endpoints — meant to be backoffice/admin-only per ADR-001's scope — have no guard of any kind today, in any environment.
 
-A design document worked out the shape of this before this ADR: `docs/superpowers/specs/2026-12-11-users-auth-service-design.md`. That document is the fuller record of the options discussed and the defaults chosen; this ADR is the binding decision and its compliance criteria.
-
 ## Decision Drivers
 
 - Close the Basket ownership gap and the Catalog admin-endpoint gap now, not "later" — ADR-001's env-gate on Basket was explicitly a placeholder for this.
