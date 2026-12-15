@@ -1,5 +1,12 @@
 # ADR-001 — Phạm vi và stack của hoanggggf-ecom
 
+> **Decision:** Dựng MVP book shop gồm năm dịch vụ .NET (Catalog, Basket, Ordering, Rating, Notification) trên Aspire, mỗi dịch vụ sở hữu kho dữ liệu riêng, messaging bất đồng bộ qua Wolverine + RabbitMQ với transactional outbox.
+> **Why:** Chạy trọn hành trình mua sách trên local bằng một lệnh, đồng thời luyện thiết kế ranh giới dịch vụ và các mẫu xử lý thông điệp.
+> **Rejected:** Modular monolith — loại vì không luyện được ranh giới dịch vụ và xử lý lỗi phân tán.
+> **Impact:** Mỗi dịch vụ là một tiến trình và một kho dữ liệu; chỉ chia sẻ qua BuildingBlocks và sự kiện; không dịch vụ nào đọc trực tiếp cơ sở dữ liệu của dịch vụ khác.
+
+size: long: ADR-001 ghi trọn phạm vi MVP, quyền sở hữu dữ liệu, luồng checkout và các mặc định tạm thời — cố ý dài.
+
 - **Trạng thái** — Accepted cho các quyết định đã chốt. Các mặc định tạm thời được ghi ở cuối. Superseded in part by ADR-002 (giao thức đồng bộ giữa các dịch vụ và ngoại lệ gRPC) và by ADR-003 (xác thực/JWT, quyền quản trị Catalog); phần còn lại của ADR này vẫn hiệu lực.
 - **Ngày** — 2026-12-11
 
