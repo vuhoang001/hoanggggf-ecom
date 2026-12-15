@@ -57,3 +57,9 @@ Source of truth for decisions is `docs/adrs/`. Code and ADR disagree? Ask, do no
 - `docs/adrs/adr-003-users-service-and-jwt-auth.md`: `Users` service, JWT ownership/role checks, compliance criteria. See also `.agents/rules/auth.md`.
 - `mise.toml`: task definitions. `.github/workflows/backend-ci.yml`: CI gates.
 - `tests/hoanggggf-ecom.ArchTests/ServiceArchitectureTests.cs`: enforced architecture rules.
+
+## Agent skills
+
+- **Issue tracker** — local markdown under `docs/specs/`, committed to the repo. See `.agents/agents/issue-tracker.md`.
+- **Triage labels** — five canonical labels (`triage` skill installed). See `.agents/agents/triage-labels.md`.
+- **Domain docs** — single-context; ADRs stay in `docs/adrs/` with the repo template. See `.agents/agents/domain.md`.
