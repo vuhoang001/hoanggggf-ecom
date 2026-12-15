@@ -1,5 +1,12 @@
 # ADR-002 — gRPC for internal service-to-service calls
 
+> **Decision:** All synchronous service-to-service calls use gRPC unary RPCs; browser and Next.js stay on HTTP/JSON; asynchronous integration events stay on RabbitMQ via Wolverine.
+> **Why:** One protocol with contracts generated from a single `.proto` schema, checked mechanically in CI, with native deadline and cancellation propagation, so clients and servers cannot drift.
+> **Rejected:** Hand-maintained HTTP/JSON + OpenAPI (drifts, no deadline propagation); and the status quo of gRPC for the price query only (keeps two protocols and two contract styles).
+> **Impact:** `.proto` lives only in `src/Contracts`, generated code is never committed, every gRPC client must add resilience, and the planned `/internal/v1` HTTP endpoints are dropped.
+
+size: long: ADR-002 records the gRPC contract defaults, the Pact/plugin specifics and the compliance criteria — intentionally long.
+
 - **Status** — Accepted. Supersedes in part [ADR-001](adr-001-scope-and-stack.md): the section "HTTP/JSON là giao thức đồng bộ mặc định của MVP" and its subsection "Ngoại lệ gRPC cho truy vấn giá của Basket". The rest of ADR-001 stands.
 - **Date** — 2026-12-11
 

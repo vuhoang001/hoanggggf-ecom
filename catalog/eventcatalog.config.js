@@ -14,7 +14,9 @@ export default {
   trailingSlash: false,
   // Change to make the base url of the site different, by default https://{website}.com/docs,
   // changing to /company would be https://{website}.com/company/docs,
-  base: '/',
+  // Project GitHub Pages serves under /<repo>/; CI sets EVENTCATALOG_BASE=/hoanggggf-ecom/.
+  // Local dev leaves it unset and stays at '/'. (ADR-004, ticket 07.)
+  base: process.env.EVENTCATALOG_BASE ?? '/',
   // Resource search is the default lightweight search. Change this to { type: 'indexed' }
   // to enable full-content search. Indexed search requires running a build to generate the index.
   search: {

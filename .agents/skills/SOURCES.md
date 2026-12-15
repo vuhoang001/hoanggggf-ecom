@@ -33,3 +33,5 @@ agent copies before running, not install steps — `wizard/template.sh` and
 procedure it generates. Skipped the `in-progress`, `deprecated`, and `misc` groups (unstable, or
 TypeScript-specific like `migrate-to-shoehorn`). `setup-matt-pocock-skills` is a one-time per-repo
 setup helper — run it deliberately, not automatically.
+
+**Local modification:** `domain-modeling` was edited away from "copied unmodified". Its `ADR-FORMAT.md` was deleted and its `SKILL.md` rewritten to cover only the glossary, because this repo keeps a single ADR standard (`docs/adrs/TEMPLATE.md` + `docs-check` + `.agents/rules/new-adr.md`) and the skill's minimalist `docs/adr/` ADR format contradicted it. Re-vendoring this skill must re-apply that cut.

@@ -1,5 +1,12 @@
 # ADR-003 — Users service and JWT authentication/authorization
 
+> **Decision:** Build a self-hosted `Users` service that issues JWTs; every service validates JWTs locally against the JWKS and enforces ownership/role itself, with block/role changes propagated as integration events into a per-service revocation cache.
+> **Why:** Close the Basket ownership and Catalog admin-endpoint gaps now, without a per-request synchronous dependency on `Users`, while still rejecting a blocked or role-changed caller on their very next request.
+> **Rejected:** An external IdP (less control and learning value); and calling `Users` synchronously on every request (chatty, a hard runtime dependency, defeats the stateless JWT).
+> **Impact:** `Users` becomes security-critical (password hashing, refresh-token rotation, OTP limits); every enforcing service keeps a small event-fed revocation cache; synchronous token checks and hand-rolled password hashing are forbidden.
+
+size: long: ADR-003 records the auth model, options, consequences and compliance criteria for a security-critical service — intentionally long.
+
 - **Status** — Accepted. Supersedes in part [ADR-001](adr-001-scope-and-stack.md): the "Open questions / deferred" bullet "Xác thực và định tuyến — default, revisit later", and, in "Ngoại lệ gRPC cho truy vấn giá của Basket", the closing sentence "Các route giỏ hiện chỉ bật trong môi trường Development trong khi quyền sở hữu giỏ qua JWT chưa được triển khai." The rest of ADR-001 stands.
 - **Date** — 2026-12-11
 
